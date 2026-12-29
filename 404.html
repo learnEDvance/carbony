@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Carbony Organic Lab</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6e73'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #eef3f5;
+        color: #142530;
+        padding: 20px;
+      }
+      main {
+        max-width: 520px;
+        background: #fff;
+        border: 1px solid #d3dfe5;
+        border-radius: 14px;
+        padding: 28px;
+      }
+      h1 { margin-top: 0; }
+      p { color: #455b68; }
+      a.button {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 11px 18px;
+        border-radius: 7px;
+        background: #0d6e73;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404 — Page not found</h1>
+      <p>
+        Carbony uses hash-based navigation (for example <code>index.html#laboratory</code>) so that
+        GitHub Pages subdirectories and refreshes never require server routes.
+      </p>
+      <a class="button" href="./index.html#laboratory">Return to Molecular Laboratory</a>
+      <script>
+        // If GitHub Pages served this 404 from a nested project path, resolve index.html
+        // relative to the directory containing this 404 document.
+        (function () {
+          var link = document.querySelector("a.button");
+          var path = window.location.pathname;
+          var clean = path.endsWith("/404.html") ? path.slice(0, -"404.html".length) : path.replace(/[^/]*$/, "");
+          link.href = clean + "index.html#laboratory";
+        })();
+      </script>
+    </main>
+  </body>
+</html>

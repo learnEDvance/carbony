@@ -1,0 +1,18 @@
+{
+  "name": "Carbony — Organic Chemistry Lab",
+  "short_name": "Carbony",
+  "description": "Interactive Class 11 organic chemistry laboratory.",
+  "start_url": "./index.html#laboratory",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#0f6f73",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Carbony — interactive Class 11 organic chemistry laboratory. Milestone 1: build, manipulate, and analyse carbon molecular graphs."
+    />
+    <meta name="theme-color" content="#0d6e73" id="theme-color-meta" />
+    <title>Molecular Laboratory · Carbony Organic Lab</title>
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./assets/styles/global.css" />
+    <link rel="stylesheet" href="./assets/styles/editor.css" />
+    <link rel="stylesheet" href="./assets/styles/modules.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#laboratory">Skip to molecular laboratory</a>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <img src="./assets/icons/icon.svg" alt="" width="38" height="38" class="brand-icon" />
+        <div>
+          <div class="brand-name">Carbony <span class="brand-tag">Chem Lab</span></div>
+          <p class="brand-subtitle">Class 11 Organic Chemistry · Interactive Workbench</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="milestone-pill" title="Current implemented milestone">
+          <span class="status-dot" aria-hidden="true"></span>Milestone 1 · Foundation
+        </span>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
+          <span id="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span id="theme-toggle-label">Theme: Auto</span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Main sections">
+        <ul>
+          <li><a href="#home" data-nav-section="home">Home</a></li>
+          <li><a href="#laboratory" data-nav-section="laboratory" aria-current="page">Molecular Laboratory</a></li>
+          <li><a href="#learn" data-nav-section="learn">Learn</a></li>
+          <li><a href="#practice" data-nav-section="practice">Practice <span class="nav-mini-badge">Planned</span></a></li>
+          <li><a href="#progress" data-nav-section="progress">Progress</a></li>
+          <li><a href="#settings" data-nav-section="settings">Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <!-- HOME -->
+      <section id="home-panel" data-section-panel="home" aria-labelledby="home-heading" hidden>
+        <div class="page-container">
+          <div class="hero-grid">
+            <div class="hero-card">
+              <p class="hero-eyebrow">Class 11 · NCERT-aligned interactive chemistry</p>
+              <h1 id="home-heading">Learn organic chemistry by building real molecular graphs.</h1>
+              <p>
+                Carbony is a dependency-free laboratory that runs entirely in your browser. The current release implements
+                <strong>Milestone 1 (Foundation)</strong>: a manipulable carbon-skeleton editor backed by an independent
+                chemistry engine for valency, implicit hydrogens, molecular formula, molecular mass, and unsaturation.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#laboratory">Open Molecular Laboratory →</a>
+                <button class="btn" type="button" data-load-example="cyclohexene">Try a ring + double bond</button>
+              </div>
+            </div>
+
+            <div class="hero-structure-card">
+              <span class="status-badge status-implemented">✓ Implemented now</span>
+              <div class="hero-structure-preview" aria-hidden="true">   H   H
+   |   |
+H–C–C–C–H
+    ‖
+    H</div>
+              <div>
+                <strong style="font-size: 0.88rem">Graph before drawing</strong>
+                <p style="font-size: 0.82rem; margin: 5px 0 0">
+                  Atoms and bonds are stored as a chemical graph. Dragging atoms or switching between structural and skeletal
+                  views never changes molecular identity.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-grid-3">
+            <article class="card feature-card">
+              <span class="status-badge status-implemented">Implemented</span>
+              <h3 style="margin-top: 10px">Interactive SVG workbench</h3>
+              <p>Add, connect, move, and delete carbons; create single, double, and triple bonds and rings; undo, redo, auto-arrange, and load starter examples.</p>
+            </article>
+            <article class="card feature-card">
+              <span class="status-badge status-implemented">Implemented</span>
+              <h3 style="margin-top: 10px">Deterministic chemistry engine</h3>
+              <p>Carbon valency checks, automatic hydrogens, Hill-system formula, average molecular mass (documented atomic weights), rings, and degree of unsaturation.</p>
+            </article>
+            <article class="card feature-card">
+              <span class="status-badge status-planned">Planned</span>
+              <h3 style="margin-top: 10px">Naming, parsing &amp; practice</h3>
+              <p>IUPAC name generation (M2–M4), name-to-structure parser (M5), graded practice (M6), and offline PWA caching (M8) are intentionally not faked in this release.</p>
+            </article>
+          </div>
+
+          <h2 class="section-subheading">Scope transparency — Milestone 1</h2>
+          <div class="scope-table-wrap" style="margin-bottom: 24px">
+            <table class="scope-table">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Neutral carbon skeletons</strong></td>
+                  <td><span class="status-badge status-implemented">Implemented</span></td>
+                  <td>C atoms; C–C single, double, and triple bonds; open chains, branches, and rings of single/double bonds.</td>
+                </tr>
+                <tr>
+                  <td><strong>Carbon valency &amp; implicit H</strong></td>
+                  <td><span class="status-badge status-implemented">Implemented</span></td>
+                  <td>Rejects bond-order sums &gt; 4 before commit; computes H = 4 − bond-order sum and explains each carbon.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cyclic triple bonds &amp; cumulated 3-ring π bonds</strong></td>
+                  <td><span class="status-badge status-unsupported">Unsupported</span></td>
+                  <td>Flagged as unsupported configurations (severe angle strain / impossible geometry; outside M1 scope).</td>
+                </tr>
+                <tr>
+                  <td><strong>Heteroatoms, charges, aromatics, stereochemistry</strong></td>
+                  <td><span class="status-badge status-unsupported">Not in M1</span></td>
+                  <td>O, N, and halogens arrive with functional groups (M4) and broader scope. Charged species and stereochemistry are not yet modeled.</td>
+                </tr>
+                <tr>
+                  <td><strong>IUPAC naming &amp; name parsing</strong></td>
+                  <td><span class="status-badge status-planned">Planned</span></td>
+                  <td>Milestones 2–5, exactly in the order specified by the roadmap.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="section-subheading">Project roadmap</h2>
+          <div class="roadmap-list" id="home-roadmap"></div>
+        </div>
+      </section>
+
+      <!-- MOLECULAR LABORATORY -->
+      <section id="laboratory-panel" data-section-panel="laboratory" aria-labelledby="lab-heading">
+        <h1 id="lab-heading" class="visually-hidden">Molecular Laboratory</h1>
+
+        <div class="mobile-panel-switcher" role="group" aria-label="Switch laboratory panel">
+          <button type="button" data-mobile-panel="tools" aria-pressed="false">Tools</button>
+          <button type="button" data-mobile-panel="canvas" aria-pressed="true">Canvas</button>
+          <button type="button" data-mobile-panel="inspector" aria-pressed="false">Properties</button>
+        </div>
+
+        <div class="lab-workbench" id="lab-workbench" data-active-mobile-panel="canvas">
+          <!-- LEFT: EDITING TOOLS -->
+          <aside class="lab-panel tools-panel" data-panel-key="tools" aria-label="Editing tools">
+            <div class="panel-header">
+              <h2>Editing tools</h2>
+              <span class="micro-tag">Build</span>
+            </div>
+
+            <div class="tool-grid" id="tool-grid" role="group" aria-label="Active editor tool"></div>
+
+            <div class="quick-actions">
+              <button id="quick-add-carbon" class="btn btn-primary" type="button" title="Add a carbon atom at a free spot on the visible canvas">+ Add carbon</button>
+              <button id="add-bonded-carbon-btn" class="btn" type="button" title="Shortcut A — attach a carbon to the selected atom">Attach to selected carbon</button>
+            </div>
+
+            <fieldset class="control-group">
+              <legend>New bond order</legend>
+              <div class="segmented">
+                <label><input type="radio" name="new-bond-order" value="1" checked /><span>1 · Single</span></label>
+                <label><input type="radio" name="new-bond-order" value="2" /><span>2 · Double</span></label>
+                <label><input type="radio" name="new-bond-order" value="3" /><span>3 · Triple</span></label>
+              </div>
+              <p class="field-note">Used by Connect and Add modes when creating bonds. Existing bonds change via selection or Bond order tool.</p>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Display mode <span class="view-only-tag">View only</span></legend>
+              <div class="stacked-radio">
+                <label>
+                  <input type="radio" name="display-mode" value="structural" checked />
+                  <span><strong>Displayed structural formula</strong><small>Shows every C and explicit H bond</small></span>
+                </label>
+                <label>
+                  <input type="radio" name="display-mode" value="skeletal" />
+                  <span><strong>Skeletal formula</strong><small>Bond-line vertices; carbons &amp; H implicit</small></span>
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="show-atom-ids" checked />
+                <span>Show atom numbers (match C1, C2… messages)</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Functional &amp; substituent groups</legend>
+              <p class="field-note" style="margin-top: 0">Select a carbon on the canvas, then click a group to attach it (undoable, valency-checked).</p>
+              <div class="group-attach-grid" id="fg-attach-grid">
+                <button type="button" class="btn btn-compact" data-attach-group="oh" title="Attach hydroxyl –OH (alcohol, or with =O forms –COOH)">–OH</button>
+                <button type="button" class="btn btn-compact" data-attach-group="carbonyl-o" title="Attach carbonyl =O (aldehyde on terminal C, ketone on internal C, –COOH if –OH also present)">=O</button>
+                <button type="button" class="btn btn-compact" data-attach-group="nitro" title="Attach nitro –N⁺(=O)(–O⁻) prefix group">–NO₂</button>
+                <button type="button" class="btn btn-compact" data-attach-group="F" title="Attach fluorine (fluoro)">–F</button>
+                <button type="button" class="btn btn-compact" data-attach-group="Cl" title="Attach chlorine (chloro)">–Cl</button>
+                <button type="button" class="btn btn-compact" data-attach-group="Br" title="Attach bromine (bromo)">–Br</button>
+                <button type="button" class="btn btn-compact" data-attach-group="I" title="Attach iodine (iodo)">–I</button>
+                <button type="button" class="btn btn-compact" id="attach-cooh-btn" title="Convert selected carbon to –COOH by attaching both =O and –OH">–COOH</button>
+                <button type="button" class="btn btn-compact" id="clear-group-atom-btn" title="Delete selected heteroatom/group atom">Delete atom</button>
+              </div>
+            </fieldset>
+
+            <div class="control-group">
+              <h3 class="group-title">Structure actions</h3>
+              <div class="button-grid-2">
+                <button id="auto-arrange-btn" class="btn" type="button" title="Shortcut L">Auto-arrange</button>
+                <button id="fit-view-btn" class="btn" type="button" title="Fit structure into view (F)">Fit view</button>
+                <button id="clear-btn" class="btn btn-danger-subtle" type="button" title="Clear all atoms (undoable)">Clear</button>
+                <button id="load-selected-example-btn" class="btn" type="button">Load example</button>
+              </div>
+              <label class="select-label" for="example-select">Example structures</label>
+              <select id="example-select" class="select-input"></select>
+              <p id="example-description" class="field-note"></p>
+            </div>
+
+            <details class="shortcuts-details">
+              <summary>Keyboard, mouse &amp; touch help</summary>
+              <dl class="shortcut-list">
+                <dt>V C B O E</dt><dd>Select, Add carbon, Connect, Bond order, Erase</dd>
+                <dt>1 2 3</dt><dd>Set selected bond order (or new-bond order)</dd>
+                <dt>A</dt><dd>Attach carbon to selected atom (or add carbon)</dd>
+                <dt>Del / ⌫</dt><dd>Delete selected atom or bond</dd>
+                <dt>← ↑ ↓ →</dt><dd>Nudge selected atom (Shift = larger step)</dd>
+                <dt>Ctrl/⌘ Z</dt><dd>Undo (add Shift for redo; Ctrl+Y also works)</dd>
+                <dt>L / F</dt><dd>Auto-arrange / fit structure to view</dd>
+                <dt>Esc</dt><dd>Cancel drag or connection, then clear selection</dd>
+                <dt>Tab / Enter</dt><dd>Focus atoms/bonds and apply current tool</dd>
+                <dt>Drag bond</dt><dd>Connect mode: drag between atoms or to empty space</dd>
+                <dt>Ctrl + scroll</dt><dd>Zoom (also +/− buttons, pinch on touch)</dd>
+              </dl>
+            </details>
+          </aside>
+
+          <!-- CENTRE: CANVAS -->
+          <div class="canvas-column" data-panel-key="canvas">
+            <div class="canvas-toolbar">
+              <div class="canvas-toolbar-group">
+                <button id="undo-btn" class="btn btn-compact" type="button" disabled title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+                <button id="redo-btn" class="btn btn-compact" type="button" disabled title="Redo (Ctrl/Cmd+Shift+Z or Ctrl+Y)">↷ Redo</button>
+              </div>
+              <div class="canvas-toolbar-center">
+                <span id="canvas-tool-chip" class="tool-chip">Select / Move</span>
+              </div>
+              <div class="canvas-toolbar-group">
+                <button id="zoom-out-btn" class="btn btn-icon" type="button" aria-label="Zoom out">−</button>
+                <button id="zoom-reset-btn" class="btn btn-compact" type="button" title="Fit structure to canvas">Fit</button>
+                <button id="zoom-in-btn" class="btn btn-icon" type="button" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame" id="canvas-frame">
+              <svg
+                id="molecule-canvas"
+                class="molecule-canvas"
+                viewBox="-480 -300 960 600"
+                preserveAspectRatio="xMidYMid meet"
+                data-tool="select"
+                tabindex="0"
+                role="application"
+                aria-label="Molecular structure canvas. Tab to focus atoms and bonds; Enter applies the current tool. Use toolbar buttons or keyboard shortcuts to edit."
+              >
+                <defs>
+                  <pattern id="lab-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <circle cx="1.2" cy="1.2" r="1.15" class="grid-dot" />
+                  </pattern>
+                </defs>
+                <rect class="grid-background" x="-12000" y="-12000" width="24000" height="24000" fill="url(#lab-grid)" />
+                <g id="molecule-scene"></g>
+                <g id="canvas-overlay" pointer-events="none"></g>
+              </svg>
+              <div class="canvas-corner-overlay">
+                <span id="canvas-mode-label">Displayed structural formula</span>
+              </div>
+              <div class="canvas-legend" aria-label="Diagram legend">
+                <span><i class="legend-swatch legend-carbon"></i>C carbon</span>
+                <span><i class="legend-swatch legend-hydrogen"></i>H hydrogen</span>
+                <span><i class="legend-swatch" style="background:#b42318"></i>O oxygen</span>
+                <span><i class="legend-swatch" style="background:#175cd3"></i>N⁺ nitro</span>
+                <span><i class="legend-swatch" style="background:#067647"></i>F/Cl/Br/I halo</span>
+                <span><i class="legend-swatch legend-selected"></i>Selected</span>
+                <span><i class="legend-swatch legend-source"></i>Connect source</span>
+                <span><i class="legend-swatch legend-error"></i>Error (!)</span>
+                <span><i class="legend-swatch legend-fragment"></i>Separate fragment</span>
+              </div>
+            </div>
+
+            <div class="canvas-status-strip">
+              <div id="validation-pill" class="validation-pill" data-status="valid">✓ Valid molecule</div>
+              <p id="canvas-hint" class="canvas-hint"></p>
+            </div>
+
+            <div id="lab-feedback" class="feedback-banner" data-tone="info" role="status" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <!-- RIGHT: PROPERTIES & EXPLANATIONS -->
+          <aside class="lab-panel inspector-panel" data-panel-key="inspector" aria-label="Molecular properties and selection">
+            <div class="panel-header">
+              <h2>Laboratory readout</h2>
+              <span class="micro-tag">Live</span>
+            </div>
+
+            <section class="readout-card formula-card" aria-labelledby="formula-heading">
+              <div class="readout-label-row">
+                <h3 id="formula-heading">Molecular formula</h3>
+                <span id="formula-scope-badge" class="scope-badge">Molecule</span>
+              </div>
+              <div id="formula-display" class="formula-display">C₃H₈</div>
+              <div id="mass-display" class="mass-display">44.10 u</div>
+              <p id="mass-note" class="readout-note"></p>
+              <p id="formula-explanation" class="explanation-note"></p>
+              <div id="fragments-panel" class="fragments-panel" hidden></div>
+            </section>
+
+            <section class="readout-card" aria-labelledby="stats-heading">
+              <h3 id="stats-heading">Molecular properties</h3>
+              <dl class="stats-grid">
+                <div><dt>Carbon atoms</dt><dd id="stat-carbons">3</dd></div>
+                <div><dt>Hydrogen atoms</dt><dd id="stat-hydrogens">8</dd></div>
+                <div><dt>Total bonds</dt><dd id="stat-bonds">2</dd></div>
+                <div><dt>Single / Double / Triple</dt><dd id="stat-bond-orders">2 / 0 / 0</dd></div>
+                <div><dt>Independent rings</dt><dd id="stat-rings">0</dd></div>
+                <div><dt>Degree of unsaturation</dt><dd id="stat-dou">0</dd></div>
+              </dl>
+              <div class="saturation-box">
+                <strong id="saturation-label"></strong>
+                <p id="saturation-explanation"></p>
+              </div>
+            </section>
+
+            <section class="readout-card" aria-labelledby="validation-heading">
+              <div class="readout-label-row">
+                <h3 id="validation-heading">Structure check</h3>
+                <span class="scope-badge">C:4 · O:2 · X:1</span>
+              </div>
+              <div id="validation-list" class="validation-list"></div>
+              <details class="hydrogen-details">
+                <summary>Implicit hydrogen reasoning (per atom)</summary>
+                <ul id="hydrogen-reasoning-list" class="reasoning-list"></ul>
+              </details>
+              <p class="scope-note">
+                Scope: neutral structures of C, O (alcohol/carbonyl/carboxyl), F/Cl/Br/I, and canonical nitro –N⁺(=O)(–O⁻).
+                Naming scope is acyclic chains with supported substituents and single principal suffix groups (–OH, –CHO, ketone C=O, –COOH);
+                rings and ethers are valid in the Lab but outside naming scope. Stereochemistry is not modelled.
+              </p>
+            </section>
+
+            <section class="readout-card" aria-labelledby="fg-heading">
+              <div class="readout-label-row">
+                <h3 id="fg-heading">Functional groups</h3>
+                <span id="fg-principal-badge" class="scope-badge">Registry</span>
+              </div>
+              <div id="fg-identification-list" class="validation-list"></div>
+            </section>
+
+            <section class="readout-card selection-card" aria-labelledby="selection-heading">
+              <h3 id="selection-heading">Selection inspector</h3>
+              <div id="selection-content"></div>
+            </section>
+
+            <section class="readout-card naming-card" aria-labelledby="naming-heading">
+              <div class="readout-label-row">
+                <h3 id="naming-heading">IUPAC name</h3>
+                <span id="naming-status-badge" class="status-badge status-implemented">Live · M2–M4</span>
+              </div>
+              <div id="iupac-name-display" class="iupac-name-display" aria-live="polite">—</div>
+              <p id="iupac-reason" class="readout-note"></p>
+              <div class="button-grid-2">
+                <button id="copy-iupac-btn" class="btn btn-compact" type="button">Copy name</button>
+                <button id="show-all-highlights-btn" class="btn btn-compact" type="button">All highlights</button>
+              </div>
+              <fieldset class="control-group naming-highlight-fieldset">
+                <legend>Highlights on canvas</legend>
+                <div class="naming-highlight-toggles">
+                  <label><input type="checkbox" data-highlight-toggle="parentChain" /> Parent chain</label>
+                  <label><input type="checkbox" data-highlight-toggle="branches" /> Branches</label>
+                  <label><input type="checkbox" data-highlight-toggle="functionalGroups" /> Functional groups</label>
+                  <label><input type="checkbox" data-highlight-toggle="multipleBonds" /> C=C / C≡C</label>
+                  <label><input type="checkbox" data-highlight-toggle="numbering" /> Numbering</label>
+                </div>
+              </fieldset>
+              <details id="naming-explanation-details" class="hydrogen-details" open>
+                <summary>Step-by-step naming explanation</summary>
+                <div id="naming-explanation-content"></div>
+              </details>
+            </section>
+
+            <section class="readout-card reverse-name-card" aria-labelledby="reverse-name-heading">
+              <div class="readout-label-row">
+                <h3 id="reverse-name-heading">Name → Structure</h3>
+                <span class="status-badge status-implemented">M5</span>
+              </div>
+              <p class="readout-note">Type an IUPAC name in supported scope to build and validate its graph on the canvas.</p>
+              <form id="reverse-name-form" novalidate>
+                <div class="reverse-name-row">
+                  <input id="reverse-name-input" type="text" placeholder="e.g. 3-ethyl-2-methylpentane" autocomplete="off" spellcheck="false" aria-label="IUPAC name to build" />
+                  <button type="submit" class="btn btn-primary">Build</button>
+                </div>
+              </form>
+              <div class="reverse-quick-chips" aria-label="Try example names">
+                <button type="button" class="btn" data-parse-name="2-methylpropane">2-methylpropane</button>
+                <button type="button" class="btn" data-parse-name="but-2-ene">but-2-ene</button>
+                <button type="button" class="btn" data-parse-name="propan-2-ol">propan-2-ol</button>
+                <button type="button" class="btn" data-parse-name="ethanoic acid">ethanoic acid</button>
+                <button type="button" class="btn" data-parse-name="3-hydroxypropanal">3-hydroxypropanal</button>
+              </div>
+              <p id="reverse-name-feedback" class="readout-note" role="status" aria-live="polite"></p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- LEARN -->
+      <section id="learn-panel" data-section-panel="learn" aria-labelledby="learn-heading" hidden>
+        <div class="page-container">
+          <div class="page-heading-row">
+            <div>
+              <h1 id="learn-heading">Learn Organic Chemistry</h1>
+              <p class="page-lead">
+                Guided interactive lessons are <strong>Planned</strong> for future milestones. Foundation concept notes below connect
+                directly to live structures you can load into the shared molecular engine.
+              </p>
+            </div>
+            <span class="status-badge status-planned">Guided lessons: Planned</span>
+          </div>
+
+          <h2 class="section-subheading" style="margin-top: 0">Foundation concepts — explore in the Lab now</h2>
+          <div class="learn-concepts-grid" id="learn-concepts"></div>
+
+          <h2 class="section-subheading">Class 11 curriculum modules</h2>
+          <div id="curriculum-groups"></div>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="practice-panel" data-section-panel="practice" aria-labelledby="practice-heading" hidden>
+        <div class="page-container">
+          <div class="page-heading-row">
+            <div>
+              <h1 id="practice-heading">Practice Mode</h1>
+              <p class="page-lead">
+                Exercise generation, partial-credit grading, and hints belong to <strong>Milestone 6</strong>. They are shown here
+                as planned scope — no mock quiz that pretends to grade you.
+              </p>
+            </div>
+            <span class="status-badge status-planned">Planned · Milestone 6</span>
+          </div>
+
+          <div class="callout callout-warning" style="margin-bottom: 18px">
+            <strong>Why is practice locked right now?</strong> The project rules require practice questions to be generated only inside the
+            engine's supported scope and checked deterministically. The graph-isomorphism checker needed to compare a student's constructed
+            molecule with a target structure (<code>areEquivalentGraphs</code>, ignoring coordinates) is already built and unit-tested. Name
+            generation and partial-credit checking follow in Milestones 2–6.
+          </div>
+
+          <h2 class="section-subheading">Planned difficulty progression</h2>
+          <div class="level-grid">
+            <div class="level-card"><h3>Level 1 · Straight-chain alkanes</h3><p>Unbranched saturated chains (methane upward).</p></div>
+            <div class="level-card"><h3>Level 2 · Branched alkanes</h3><p>Methyl, ethyl, propyl branches and numbering ties.</p></div>
+            <div class="level-card"><h3>Level 3 · Alkenes &amp; alkynes</h3><p>Double/triple bond locants, dienes, enynes within scope.</p></div>
+            <div class="level-card"><h3>Level 4 · Functional groups</h3><p>Alcohols, aldehydes, ketones, carboxylic acids and priority.</p></div>
+            <div class="level-card"><h3>Level 5 · Combined nomenclature</h3><p>Branches plus unsaturation plus principal functional groups.</p></div>
+            <div class="level-card"><h3>Level 6 · Complex supported structures</h3><p>Multi-substituent and higher-multiplicity combinations.</p></div>
+          </div>
+
+          <a class="btn btn-primary" href="#laboratory">Practise building structures freely in the Lab →</a>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress-panel" data-section-panel="progress" aria-labelledby="progress-heading" hidden>
+        <div class="page-container">
+          <div class="page-heading-row">
+            <div>
+              <h1 id="progress-heading">Progress &amp; Local Data</h1>
+              <p class="page-lead">
+                Only preferences and last visited section are stored in <code>localStorage</code>. Molecular sketches are not stored
+                permanently, and practice metrics stay at zero until Milestone 6 exists.
+              </p>
+            </div>
+            <span class="status-badge status-partial">Partial · Preferences only</span>
+          </div>
+
+          <div class="progress-summary-grid">
+            <div class="progress-metric">
+              <span class="status-badge status-planned">Planned · M6</span>
+              <div class="metric-value">0</div>
+              <div class="metric-label">Completed lessons</div>
+            </div>
+            <div class="progress-metric">
+              <span class="status-badge status-planned">Planned · M6</span>
+              <div class="metric-value">0</div>
+              <div class="metric-label">Practice questions attempted</div>
+            </div>
+            <div class="progress-metric">
+              <span class="status-badge status-implemented">Active</span>
+              <div class="metric-value" id="progress-last-section">Lab</div>
+              <div class="metric-label">Last visited section (persisted)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-bottom: 8px">Persisted preferences on this browser</h2>
+            <div id="progress-prefs-json" class="storage-log"></div>
+            <p class="field-note" id="progress-storage-note"></p>
+            <div class="hero-actions">
+              <button id="progress-clear-prefs" class="btn btn-danger-subtle" type="button">Clear saved local preferences</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings-panel" data-section-panel="settings" aria-labelledby="settings-heading" hidden>
+        <div class="page-container">
+          <div class="page-heading-row">
+            <div>
+              <h1 id="settings-heading">Settings</h1>
+              <p class="page-lead">Appearance and canvas display preferences are saved locally on this device. No account or server is involved.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="card settings-card">
+              <h3>Colour theme</h3>
+              <p>Light and dark palettes meet high-contrast readability. Auto follows your operating system.</p>
+              <div class="settings-options" role="radiogroup" aria-label="Colour theme">
+                <label><input type="radio" name="settings-theme" value="light" />Light</label>
+                <label><input type="radio" name="settings-theme" value="dark" />Dark</label>
+                <label><input type="radio" name="settings-theme" value="system" />Auto (system preference)</label>
+              </div>
+            </section>
+
+            <section class="card settings-card">
+              <h3>Molecular drawing preferences</h3>
+              <p>Display mode changes only how the molecule is drawn, never its atoms or bonds.</p>
+              <div class="settings-options" role="radiogroup" aria-label="Preferred display mode">
+                <label><input type="radio" name="settings-default-mode" value="structural" />Displayed structural formula (C and H shown)</label>
+                <label><input type="radio" name="settings-default-mode" value="skeletal" />Skeletal formula (line-angle)</label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="settings-show-ids" checked />
+                <span>Show atom number badges on the canvas</span>
+              </label>
+            </section>
+
+            <section class="card settings-card" style="grid-column: 1 / -1">
+              <h3>Storage &amp; reset</h3>
+              <p id="storage-status-text">Checking browser storage…</p>
+              <div id="settings-prefs-json" class="storage-log"></div>
+              <button id="reset-preferences-btn" class="btn btn-danger-subtle" type="button">Reset settings to defaults</button>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Carbony Organic Chemistry Lab · Milestone 1 Foundation · Static HTML/CSS/ES modules · Runs fully in browser.</p>
+      <p>All core chemistry calculations are deterministic and offline-local (no external API calls).</p>
+    </footer>
+  </body>
+</html>

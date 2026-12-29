@@ -1,0 +1,11 @@
+{
+  "name": "carbony-organic-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static, dependency-free Class 11 Organic Chemistry Lab — Milestone 1 molecular foundation.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8000"
+  }
+}

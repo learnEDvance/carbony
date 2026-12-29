@@ -1,0 +1,876 @@
+# Organic Chemistry Interactive Lab — Project Instructions
+
+## 1. Project Vision
+
+Build a fully interactive Class 11 Organic Chemistry learning environment.
+
+This is NOT merely an IUPAC naming calculator. It should eventually become an interactive laboratory where students can construct, manipulate, investigate, and understand organic molecules.
+
+The first major feature is a Carbon Naming Simulator. The architecture must support expansion into the complete Class 11 organic chemistry curriculum without requiring a rewrite.
+
+### Primary objectives
+
+1. Teach organic chemistry through interaction rather than passive reading.
+2. Make molecular structures manipulable objects.
+3. Provide deterministic and chemically accurate calculations.
+4. Explain the reasoning behind generated answers.
+5. Support both structure-to-name and name-to-structure workflows.
+6. Eventually integrate the major Class 11 organic chemistry topics into one environment.
+
+### Target audience
+
+Class 11 students studying organic chemistry, particularly the NCERT curriculum.
+
+---
+
+## 2. Technical Constraints
+
+The project MUST:
+
+- Be a static website.
+- Be deployable directly using GitHub Pages.
+- Require no backend.
+- Require no database server.
+- Require no user registration.
+- Perform core chemistry calculations entirely in the browser.
+- Work on modern desktop and mobile browsers.
+- Use relative asset paths.
+- Avoid mandatory external API calls.
+- Support offline functionality as a future enhancement.
+
+### Preferred technology
+
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES modules)
+- SVG for molecular rendering
+- localStorage for basic persistence
+- IndexedDB if more extensive local storage becomes necessary
+
+Avoid introducing frameworks, build systems, dependencies, or abstractions without a concrete reason.
+
+Prefer a straightforward implementation that can be understood and maintained.
+
+---
+
+## 3. Development Philosophy
+
+Follow these principles throughout development.
+
+### 3.1 Chemistry before presentation
+
+Chemical correctness is more important than visual polish.
+
+Never implement a visually convincing feature that produces chemically incorrect results.
+
+### 3.2 Separation of concerns
+
+Separate:
+
+- Molecular data.
+- Chemical validation.
+- Molecular calculations.
+- Nomenclature.
+- Molecular rendering.
+- User interactions.
+- Learning content.
+- Practice systems.
+
+The chemistry engine must never depend on the UI.
+
+### 3.3 Deterministic behaviour
+
+Do not use generative AI to determine molecular validity, calculate molecular properties, or generate IUPAC names.
+
+Implement these through explicit, testable rules.
+
+### 3.4 Explainability
+
+Important chemical operations should produce intermediate reasoning data.
+
+For example, parent chain selection should return:
+- Candidate chains.
+- Selected chain.
+- Relevant selection criteria.
+- Rejected alternatives.
+- Explanation.
+
+Do not merely return a final answer.
+
+### 3.5 Incremental development
+
+Build and test one functional feature at a time.
+
+Do not attempt to implement the entire project in one massive operation.
+
+Keep the project runnable after each milestone.
+
+---
+
+# PART I — MOLECULAR ENGINE
+
+## 4. Molecular Graph
+
+The molecule must be represented internally as a graph.
+
+Atoms are vertices. Bonds are edges.
+
+A molecule must not be represented internally as a visual drawing or a linear string.
+
+### Atom properties
+
+Every atom should have:
+
+- Unique ID.
+- Element symbol.
+- Optional charge.
+- Optional explicit hydrogen count.
+- Relevant chemical properties.
+- Optional visual coordinates.
+
+### Bond properties
+
+Every bond should have:
+
+- Unique ID.
+- Source atom ID.
+- Destination atom ID.
+- Bond order.
+- Optional stereochemical information for future expansion.
+
+Initially support:
+- Single bonds.
+- Double bonds.
+- Triple bonds.
+
+### Example
+
+```js
+const molecule = {
+  atoms: [
+    { id: 1, element: "C" },
+    { id: 2, element: "C" },
+    { id: 3, element: "C" }
+  ],
+  bonds: [
+    { id: 1, from: 1, to: 2, order: 1 },
+    { id: 2, from: 2, to: 3, order: 1 }
+  ]
+};
+```
+
+Keep visual coordinates separate from chemical identity.
+
+Changing the visual position of an atom must not change the molecule.
+
+## 5. Molecular Validation
+
+Implement a validation engine.
+
+Requirements:
+
+- Validate atom valency.
+- Validate bond orders.
+- Detect disconnected fragments.
+- Detect invalid connections.
+- Detect incomplete structures.
+- Calculate implicit hydrogen counts.
+- Identify unsupported chemical configurations.
+- Return understandable validation errors.
+
+Do not silently accept invalid molecular structures.
+
+For the initial naming simulator, support a clearly defined subset of ordinary neutral organic structures.
+
+Do not pretend that a simple carbon valency check is a complete chemical validity engine.
+
+## 6. Molecular Calculations
+
+Implement independent functions for:
+
+- Molecular formula.
+- Molecular mass.
+- Carbon count.
+- Hydrogen count.
+- Bond count.
+- Number of single, double and triple bonds.
+- Saturation status.
+- Ring count where supported.
+- Degree of unsaturation where applicable.
+- Functional group identification.
+
+Use documented atomic masses and a consistent rounding policy.
+
+---
+
+# PART II — CARBON NAMING SIMULATOR
+
+## 7. Molecular Structure Editor
+
+Build an interactive SVG-based molecular editor.
+
+### Editing functionality
+
+- Add carbon.
+- Delete carbon.
+- Add bond.
+- Delete bond.
+- Change bond order.
+- Create branches.
+- Create rings within supported scope.
+- Select atoms.
+- Select bonds.
+- Move atoms.
+- Undo.
+- Redo.
+- Clear workspace.
+- Automatically arrange structures.
+
+### Display modes
+
+Support:
+
+1. Displayed structural formula.
+2. Skeletal formula.
+
+The display mode must not modify the underlying molecular graph.
+
+### Interaction
+
+- Clicking an atom selects it.
+- Clicking a bond selects it.
+- Dragging an atom changes its visual position.
+- Editing operations update the molecule.
+- The molecule is validated after relevant changes.
+- Invalid operations provide clear feedback.
+
+Ensure that mouse, touch and keyboard interactions are supported where practical.
+
+---
+
+## 8. IUPAC Naming Engine
+
+Implement a deterministic naming engine for the defined Class 11 nomenclature scope.
+
+Do not use a lookup table as the main naming mechanism.
+
+### 8.1 Parent chain selection
+
+Implement the applicable parent chain selection rules.
+
+Consider:
+- Chain length.
+- Functional groups.
+- Multiple bonds.
+- Branching.
+- Relevant tie-breaking criteria.
+
+Support multiple candidate chains and explain the final selection.
+
+### 8.2 Parent prefixes
+
+Support:
+
+Meth, Eth, Prop, But, Pent, Hex, Hept, Oct, Non, Dec.
+
+Design the system so longer chains can be added easily.
+
+### 8.3 Numbering
+
+Implement appropriate numbering rules.
+
+Support:
+- Numbering from either direction.
+- Multiple bond locants.
+- Functional group locants.
+- Substituent locants.
+- Applicable tie-breaking rules.
+
+Return a detailed numbering explanation.
+
+### 8.4 Substituents
+
+Initially support:
+
+- Methyl.
+- Ethyl.
+- Propyl.
+- Fluoro.
+- Chloro.
+- Bromo.
+- Iodo.
+- Nitro.
+
+Support:
+- Multiple identical substituents.
+- Di, tri, tetra and higher prefixes.
+- Alphabetical ordering.
+- Multiple substituents at one carbon.
+
+### 8.5 Unsaturation
+
+Support:
+- Alkanes.
+- Alkenes.
+- Alkynes.
+- Multiple double bonds.
+- Multiple triple bonds.
+- Combined unsaturation within supported scope.
+
+### 8.6 Functional groups
+
+Implement an extensible functional group registry.
+
+Initial scope:
+
+- Alcohol.
+- Aldehyde.
+- Ketone.
+- Carboxylic acid.
+
+Include:
+- Recognition patterns.
+- Naming prefix/suffix behaviour.
+- Locant requirements.
+- Principal functional group selection.
+- Applicable priority rules.
+
+Expand only after the initial scope is correctly implemented.
+
+### 8.7 Name formatting
+
+Handle:
+- Locants.
+- Hyphens.
+- Commas.
+- Parentheses.
+- Multiplicative prefixes.
+- Prefix ordering.
+- Suffix construction.
+- Vowel elision where required.
+
+Follow the intended nomenclature convention consistently.
+
+Do not mix incompatible naming conventions.
+
+---
+
+## 9. Naming Explanation Engine
+
+Every generated name should include a structured explanation.
+
+The explanation should contain:
+
+1. Structure validation.
+2. Parent chain candidates.
+3. Selected parent chain.
+4. Numbering alternatives.
+5. Selected numbering direction.
+6. Substituents identified.
+7. Multiple bonds identified.
+8. Principal functional group.
+9. Name components.
+10. Final assembled name.
+
+The UI must be able to highlight:
+- Parent chain.
+- Branches.
+- Functional groups.
+- Multiple bonds.
+- Numbering.
+
+Explanations must be derived from actual engine results.
+
+Do not generate generic explanations unrelated to the molecule.
+
+---
+
+## 10. Reverse Naming
+
+Implement a parser that converts supported IUPAC names into molecular graphs.
+
+Support:
+- Parent chain prefixes.
+- Substituent prefixes.
+- Locants.
+- Multiplicative prefixes.
+- Unsaturation.
+- Supported functional group suffixes.
+
+The parser must:
+1. Tokenise the input.
+2. Parse the name structure.
+3. Build a molecular graph.
+4. Validate the graph.
+5. Return errors for unsupported or malformed names.
+6. Generate the visual structure.
+
+Accept reasonable whitespace and capitalisation variations.
+
+Do not silently guess the meaning of ambiguous input.
+
+---
+
+# PART III — LEARNING FEATURES
+
+## 11. Practice Mode
+
+Create two exercise types.
+
+### Structure to name
+
+Generate a valid supported molecular structure.
+
+Student enters its IUPAC name.
+
+Check:
+- Parent chain.
+- Numbering.
+- Substituents.
+- Unsaturation.
+- Functional group.
+- Final name.
+
+Provide partial credit.
+
+### Name to structure
+
+Generate a supported IUPAC name.
+
+Student constructs its molecular graph.
+
+Compare molecular connectivity and bond orders, not visual coordinates.
+
+### Difficulty progression
+
+Level 1: Straight-chain alkanes.
+
+Level 2: Branched alkanes.
+
+Level 3: Alkenes and alkynes.
+
+Level 4: Functional groups.
+
+Level 5: Combined nomenclature.
+
+Level 6: More complex supported structures.
+
+### Practice features
+
+- Random question generation.
+- Hints.
+- Answer reveal.
+- Explanations.
+- Difficulty selection.
+- Question regeneration.
+- Local progress tracking.
+
+Never generate molecules outside the engine's supported scope.
+
+---
+
+## 12. Learning Modules
+
+The architecture must support these future modules.
+
+### Basic Principles and Techniques
+
+- Carbon tetravalency.
+- Covalent bonding.
+- Structural representations.
+- Classification of organic compounds.
+- Functional groups.
+- Homologous series.
+- IUPAC nomenclature.
+- Structural isomerism.
+- Electronic effects.
+- Bond fission.
+- Reaction intermediates.
+- Electrophiles and nucleophiles.
+- Organic reaction types.
+
+### Hydrocarbons
+
+- Alkanes.
+- Preparation and properties.
+- Combustion.
+- Substitution.
+- Alkenes.
+- Addition reactions.
+- Markovnikov's rule.
+- Alkynes.
+- Acidity.
+- Aromatic hydrocarbons.
+- Benzene.
+- Electrophilic substitution.
+
+Each module should use the shared molecular engine.
+
+Avoid duplicating molecular calculations or validation logic.
+
+---
+
+# PART IV — INTERFACE
+
+## 13. Main Navigation
+
+Create these main sections:
+
+- Home.
+- Molecular Laboratory.
+- Learn.
+- Practice.
+- Progress.
+- Settings.
+
+The naming simulator should be easily accessible.
+
+## 14. Molecular Laboratory Layout
+
+Desktop:
+
+- Left: Editing tools.
+- Centre: Molecular canvas.
+- Right: Molecular properties and naming explanation.
+
+Mobile:
+
+- Responsive layout.
+- Collapsible panels.
+- Switchable sections.
+- Touch-friendly controls.
+
+## 15. Visual Design
+
+The website should look like an interactive scientific laboratory.
+
+Design principles:
+
+- Clean and functional.
+- High readability.
+- Minimal unnecessary decoration.
+- Clear visual hierarchy.
+- Consistent spacing.
+- Light and dark themes.
+- Accessible contrast.
+- Subtle transitions.
+- Responsive components.
+
+Use colours meaningfully:
+- Carbon atoms.
+- Heteroatoms.
+- Parent chains.
+- Branches.
+- Functional groups.
+- Selected elements.
+- Errors.
+
+Do not make colour the only means of communicating information.
+
+Avoid making the website look like a generic dashboard template.
+
+---
+
+# PART V — TECHNICAL ARCHITECTURE
+
+## 16. Suggested Directory Structure
+
+```text
+organic-chemistry/
+│
+├── index.html
+├── 404.html
+├── manifest.json
+├── service-worker.js
+│
+├── assets/
+│   ├── icons/
+│   ├── images/
+│   └── styles/
+│       ├── global.css
+│       ├── editor.css
+│       └── modules.css
+│
+├── js/
+│   ├── app.js
+│   ├── navigation.js
+│   ├── storage.js
+│   │
+│   ├── chemistry/
+│   │   ├── molecule.js
+│   │   ├── validation.js
+│   │   ├── formula.js
+│   │   ├── molecular-mass.js
+│   │   ├── nomenclature.js
+│   │   ├── name-parser.js
+│   │   ├── chain-selection.js
+│   │   ├── numbering.js
+│   │   └── functional-groups.js
+│   │
+│   ├── editor/
+│   │   ├── canvas.js
+│   │   ├── drawing.js
+│   │   ├── interactions.js
+│   │   └── auto-layout.js
+│   │
+│   ├── learning/
+│   │   ├── modules.js
+│   │   ├── explanations.js
+│   │   └── exercises.js
+│   │
+│   └── modules/
+│       ├── nomenclature.js
+│       ├── hydrocarbons.js
+│       ├── isomerism.js
+│       └── reactions.js
+│
+├── data/
+│   ├── functional-groups.json
+│   ├── questions.json
+│   └── curriculum.json
+│
+└── tests/
+    ├── molecule.test.js
+    ├── validation.test.js
+    ├── formula.test.js
+    └── nomenclature.test.js
+```
+
+This is a suggested structure, not a requirement to create empty files immediately.
+
+Adjust it if a simpler structure makes more sense.
+
+## 17. Persistence
+
+Use localStorage initially.
+
+Store:
+- Theme.
+- User preferences.
+- Practice progress.
+- Completed lessons.
+- Last visited module.
+
+Do not store unnecessary molecular data permanently.
+
+Consider IndexedDB if saved molecular projects are introduced.
+
+## 18. GitHub Pages
+
+Ensure:
+- All paths are compatible with repository subdirectories.
+- No server-side routes are required.
+- No backend endpoints are required.
+- Static assets load correctly.
+- Refreshing a page does not produce routing errors.
+- Deployment works from the repository's configured GitHub Pages source.
+
+---
+
+# PART VI — TESTING
+
+## 19. Chemistry Tests
+
+Create automated tests for:
+
+- Molecular graph operations.
+- Valency.
+- Hydrogen calculation.
+- Formula generation.
+- Molecular mass.
+- Parent chain selection.
+- Numbering.
+- Substituent detection.
+- Functional group recognition.
+- Name generation.
+- Name parsing.
+
+### Initial naming test cases
+
+- Methane.
+- Ethane.
+- Propane.
+- Butane.
+- 2-Methylpropane.
+- 2-Methylbutane.
+- Ethene.
+- Propene.
+- Ethyne.
+- But-1-ene.
+- Ethanol.
+- Propan-2-ol.
+- Ethanal.
+- Propanone.
+- Ethanoic acid.
+
+Verify names against the chosen nomenclature convention and appropriate textbook references.
+
+### Integration tests
+
+Test the complete process:
+
+Molecular graph → validation → formula → nomenclature → name parsing → reconstructed molecular graph.
+
+The reconstructed graph should be chemically equivalent to the original graph.
+
+Do not compare visual coordinates.
+
+### Edge cases
+
+Test:
+- Equal-length candidate chains.
+- Multiple branches.
+- Multiple identical substituents.
+- Multiple bond locants.
+- Numbering ties.
+- Functional group priority.
+- Invalid valency.
+- Disconnected structures.
+- Unsupported configurations.
+- Malformed input names.
+
+---
+
+# PART VII — DEVELOPMENT ROADMAP
+
+## 20. Milestones
+
+Follow this order.
+
+### Milestone 1: Foundation
+
+- Create project structure.
+- Create responsive application shell.
+- Implement molecular graph.
+- Implement SVG canvas.
+- Add and delete carbon atoms.
+- Connect atoms.
+- Change bond orders.
+- Basic validation.
+
+### Milestone 2: Basic naming
+
+- Calculate molecular formula.
+- Identify straight chains.
+- Implement alkane naming.
+- Implement alkyl branches.
+- Implement numbering.
+- Add naming explanations.
+
+### Milestone 3: Unsaturation
+
+- Implement alkene naming.
+- Implement alkyne naming.
+- Handle multiple bonds.
+- Test numbering rules.
+
+### Milestone 4: Functional groups
+
+- Build functional group registry.
+- Implement functional group identification.
+- Implement suffix priority.
+- Implement alcohol, aldehyde, ketone and carboxylic acid naming.
+
+### Milestone 5: Reverse naming
+
+- Build name parser.
+- Reconstruct molecular graphs.
+- Add error handling.
+- Test round-trip equivalence.
+
+### Milestone 6: Practice
+
+- Random molecule generation.
+- Question checking.
+- Hints.
+- Difficulty progression.
+- Progress persistence.
+
+### Milestone 7: Expansion
+
+- Isomerism.
+- Electronic effects.
+- Reaction intermediates.
+- Hydrocarbons.
+- Reaction playground.
+
+### Milestone 8: Deployment
+
+- Browser testing.
+- Mobile testing.
+- Accessibility.
+- Offline support.
+- GitHub Pages deployment.
+
+---
+
+# PART VIII — AGENT WORKING RULES
+
+## 21. How to Work on This Repository
+
+Before making changes:
+
+1. Inspect the existing repository.
+2. Understand the current architecture.
+3. Identify already implemented features.
+4. Read existing project documentation.
+5. Avoid overwriting working code unnecessarily.
+
+When implementing a feature:
+
+1. Explain the intended implementation briefly.
+2. Implement the smallest complete version.
+3. Test the implementation.
+4. Fix discovered issues.
+5. Update relevant documentation.
+6. Report what was implemented and what remains.
+
+Do not claim something works without testing it.
+
+Do not create placeholder functionality that pretends to be complete.
+
+Do not implement all milestones simultaneously.
+
+Do not introduce unnecessary dependencies.
+
+Do not silently simplify chemical rules.
+
+If a nomenclature rule is ambiguous or outside the implemented scope, explicitly document that limitation.
+
+Maintain a clear distinction between:
+- Implemented.
+- Partially implemented.
+- Planned.
+- Unsupported.
+
+## 22. Immediate Task
+
+Start with Milestone 1 only.
+
+Inspect the repository first.
+
+If the repository is empty, establish the foundational structure.
+
+Build a working molecular editor with:
+
+1. A clean application shell.
+2. An SVG molecular canvas.
+3. Ability to add carbon atoms.
+4. Ability to connect carbon atoms.
+5. Ability to change bond order between single, double and triple.
+6. Ability to select and delete atoms and bonds.
+7. Basic carbon valency validation.
+8. Automatic implicit hydrogen calculation.
+9. Basic molecular formula display.
+10. Undo and redo.
+
+The editor must be genuinely interactive, not a static mockup.
+
+Do not start implementing the complete IUPAC naming engine until the molecular foundation works reliably.
+
+At the end, provide:
+- Files created or modified.
+- Features implemented.
+- Tests performed.
+- Known limitations.
+- Exact instructions for running locally.
