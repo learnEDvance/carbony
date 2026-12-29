@@ -1,3 +1,12 @@
+demo:https://learnedvance.github.io/carbony/#laboratory
+
+
+
+
+
+
+
+
 # Carbony — Class 11 Organic Chemistry Lab (Milestone 1: Foundation)
 
 Carbony is a static, dependency-free, interactive Class 11 organic chemistry web application built with **HTML5, CSS3, vanilla ES modules, and SVG**. It needs **no backend, no database, no build step, no frameworks, and no runtime network calls**, and is designed to be served directly from a **GitHub Pages repository subpath**.
